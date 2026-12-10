@@ -1,0 +1,154 @@
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/gameMain"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#101827"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="TIC TAC TOE"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="25dp"/>
+
+    <TextView
+        android:id="@+id/tvTurn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Player X's Turn"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#42D9FF"
+        android:gravity="center"
+        android:layout_marginBottom="20dp"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="20dp">
+
+        <TextView
+            android:id="@+id/tvScoreX"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Player X: 0"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#42D9FF"
+            android:gravity="center"/>
+
+        <TextView
+            android:id="@+id/tvScoreO"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Player O: 0"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#FFB547"
+            android:gravity="center"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn0"
+                style="@style/GameCell"
+                />
+
+            <Button
+                android:id="@+id/btn1"
+                style="@style/GameCell"
+                />
+
+            <Button
+                android:id="@+id/btn2"
+                style="@style/GameCell"
+                />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn3"
+                style="@style/GameCell"
+                />
+
+            <Button
+                android:id="@+id/btn4"
+                style="@style/GameCell"
+                />
+
+            <Button
+                android:id="@+id/btn5"
+                style="@style/GameCell"
+                />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn6"
+                style="@style/GameCell"
+                />
+
+            <Button
+                android:id="@+id/btn7"
+                style="@style/GameCell"
+                />
+
+            <Button
+                android:id="@+id/btn8"
+                style="@style/GameCell"
+                />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnRestart"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="RESTART GAME"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#6558E8"
+        android:layout_marginTop="25dp"/>
+
+    <Button
+        android:id="@+id/btnHome"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="BACK TO HOME"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#168EAA"
+        android:layout_marginTop="10dp"/>
+
+</LinearLayout>

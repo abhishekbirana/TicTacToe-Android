@@ -1,0 +1,62 @@
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="25dp"
+    android:background="#101827">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="EDIT PLAYER NAMES"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:gravity="center"
+        android:layout_marginBottom="30dp"/>
+
+    <EditText
+        android:id="@+id/etSinglePlayer"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:hint="Single Player Name"
+        android:singleLine="true"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#AAB8CC"
+        android:backgroundTint="#42D9FF"
+        android:layout_marginBottom="15dp"/>
+
+    <EditText
+        android:id="@+id/etSettingsPlayerX"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:hint="Player X Name"
+        android:singleLine="true"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#AAB8CC"
+        android:backgroundTint="#42D9FF"
+        android:layout_marginBottom="15dp"/>
+
+    <EditText
+        android:id="@+id/etSettingsPlayerO"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:hint="Player O Name"
+        android:singleLine="true"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#AAB8CC"
+        android:backgroundTint="#FFB547"
+        android:layout_marginBottom="30dp"/>
+
+    <Button
+        android:id="@+id/btnSaveNames"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="SAVE CHANGES"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#6558E8"/>
+
+</LinearLayout>

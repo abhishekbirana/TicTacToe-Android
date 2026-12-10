@@ -1,0 +1,53 @@
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#101827"
+    android:padding="28dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="TIC TAC TOE"
+        android:textSize="34sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="20dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="✕       ○"
+        android:textSize="65sp"
+        android:textColor="#42D9FF"
+        android:layout_marginBottom="20dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Choose Your Game Mode"
+        android:textSize="17sp"
+        android:textColor="#B8C4D8"
+        android:layout_marginBottom="35dp"/>
+
+    <Button
+        android:id="@+id/btnSinglePlayer"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="SINGLE PLAYER"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#6558E8"/>
+
+    <Button
+        android:id="@+id/btnTwoPlayer"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="TWO PLAYER"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#168EAA"
+        android:layout_marginTop="18dp"/>
+
+</LinearLayout>
