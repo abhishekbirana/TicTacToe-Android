@@ -2,14 +2,17 @@
 package com.abhishek.tictactoe.activities;
 
 import android.os.Bundle;
-import android.widget.Button;
-import android.widget.TextView;
-
-import android.view.animation.Animation;
-import android.view.animation.AnimationUtils;
-
 import android.os.Handler;
 import android.os.Looper;
+import android.view.Gravity;
+import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
+import android.widget.Button;
+import android.widget.TextView;
+import android.app.Dialog;
+import android.view.Window;
+import android.view.WindowManager;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -23,6 +26,10 @@ public class GameActivity extends AppCompatActivity {
     private TextView tvScoreX;
     private TextView tvScoreO;
 
+    private WinningLineView winningLineView;
+    private ConfettiView confettiView;
+    private View victoryOverlay;
+
     private final GameManager gameManager = new GameManager();
     private final Handler handler = new Handler(Looper.getMainLooper());
 
@@ -35,12 +42,16 @@ public class GameActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_game);
+        victoryOverlay = findViewById(R.id.victoryOverlay);
 
         singlePlayer = getIntent().getBooleanExtra("singlePlayer", false);
 
         tvTurn = findViewById(R.id.tvTurn);
         tvScoreX = findViewById(R.id.tvScoreX);
         tvScoreO = findViewById(R.id.tvScoreO);
+
+        winningLineView = findViewById(R.id.winningLineView);
+        confettiView = findViewById(R.id.confettiView);
 
         buttons = new Button[]{
                 findViewById(R.id.btn0),
@@ -134,13 +145,17 @@ public class GameActivity extends AppCompatActivity {
 
         if (gameManager.checkWinner(player)) {
 
+            String winnerMessage;
+
             if (player == 'X') {
                 scoreX++;
 
                 if (singlePlayer) {
                     tvTurn.setText("You Win!");
+                    winnerMessage = "You Win!";
                 } else {
                     tvTurn.setText("Player X Wins!");
+                    winnerMessage = "Player X Wins!";
                 }
 
             } else {
@@ -148,12 +163,16 @@ public class GameActivity extends AppCompatActivity {
 
                 if (singlePlayer) {
                     tvTurn.setText("Computer Wins!");
+                    winnerMessage = "Computer Wins!";
                 } else {
                     tvTurn.setText("Player O Wins!");
+                    winnerMessage = "Player O Wins!";
                 }
             }
 
             updateScore();
+            showWinnerCelebration(player, winnerMessage);
+
             return true;
         }
 
@@ -163,6 +182,99 @@ public class GameActivity extends AppCompatActivity {
         }
 
         return false;
+    }
+
+    private int[] getWinningCombination(char player) {
+
+        char[] board = gameManager.getBoard();
+
+        int[][] combinations = {
+                {0, 1, 2},
+                {3, 4, 5},
+                {6, 7, 8},
+                {0, 3, 6},
+                {1, 4, 7},
+                {2, 5, 8},
+                {0, 4, 8},
+                {2, 4, 6}
+        };
+
+        for (int[] combination : combinations) {
+
+            if (board[combination[0]] == player
+                    && board[combination[1]] == player
+                    && board[combination[2]] == player) {
+
+                return combination;
+            }
+        }
+
+        return null;
+    }
+
+    private void showWinnerCelebration(char player, String winnerMessage) {
+
+        int lineColor = player == 'X'
+                ? 0xFF42D9FF
+                : 0xFFFFB547;
+
+        winningLineView.post(() -> {
+
+            int[] combination = getWinningCombination(player);
+
+            if (combination != null) {
+                winningLineView.setVisibility(View.VISIBLE);
+                winningLineView.showWinningLine(combination, lineColor);
+            }
+
+            confettiView.startConfetti();
+
+            handler.postDelayed(
+                    () -> showWinnerDialog(winnerMessage),
+                    650
+            );
+        });
+    }
+
+
+
+    private void showWinnerDialog(String winnerMessage) {
+
+        TextView tvWinnerMessage = findViewById(R.id.tvWinnerMessage);
+        TextView starLeft = findViewById(R.id.starLeft);
+        TextView starCenter = findViewById(R.id.starCenter);
+        TextView starRight = findViewById(R.id.starRight);
+
+        Button btnPlayAgain = findViewById(R.id.btnPlayAgain);
+        Button btnVictoryHome = findViewById(R.id.btnVictoryHome);
+
+        tvWinnerMessage.setText(winnerMessage.toUpperCase());
+
+        animateStar(starCenter, 0);
+        animateStar(starLeft, 250);
+        animateStar(starRight, 500);
+
+        victoryOverlay.setVisibility(View.VISIBLE);
+
+        btnPlayAgain.setOnClickListener(v -> restartGame());
+
+        btnVictoryHome.setOnClickListener(v -> finish());
+    }
+
+
+    private void animateStar(TextView star, long delay) {
+
+        star.setScaleX(0.2f);
+        star.setScaleY(0.2f);
+        star.setAlpha(0f);
+
+        star.animate()
+                .alpha(1f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .setStartDelay(delay)
+                .setDuration(400)
+                .start();
     }
 
 
@@ -176,24 +288,31 @@ public class GameActivity extends AppCompatActivity {
                 buttons[i].setText("");
                 buttons[i].setEnabled(true);
                 buttons[i].setShadowLayer(0, 0, 0, 0);
+
             } else {
                 buttons[i].setText(String.valueOf(board[i]));
                 buttons[i].setEnabled(false);
 
                 if (board[i] == 'X') {
+
                     buttons[i].setTextColor(0xFF42D9FF);
+
                     buttons[i].setShadowLayer(
                             18f, 0, 0, 0xFF00BFFF
                     );
+
                 } else {
+
                     buttons[i].setTextColor(0xFFFFB547);
+
                     buttons[i].setShadowLayer(
                             18f, 0, 0, 0xFFFF8C00
                     );
                 }
 
                 Animation animation = AnimationUtils.loadAnimation(
-                        this, R.anim.symbol_appear
+                        this,
+                        R.anim.symbol_appear
                 );
 
                 buttons[i].startAnimation(animation);
@@ -201,11 +320,11 @@ public class GameActivity extends AppCompatActivity {
         }
     }
 
-
     private void updateTurn() {
 
         if (singlePlayer) {
             tvTurn.setText("Your Turn (X)");
+
         } else {
             tvTurn.setText(
                     "Player " + gameManager.getCurrentPlayer() + "'s Turn"
@@ -216,25 +335,53 @@ public class GameActivity extends AppCompatActivity {
     private void updateScore() {
 
         if (singlePlayer) {
+
             tvScoreX.setText("You: " + scoreX);
             tvScoreO.setText("Computer: " + scoreO);
+
         } else {
+
             tvScoreX.setText("Player X: " + scoreX);
             tvScoreO.setText("Player O: " + scoreO);
         }
     }
 
     private void restartGame() {
-
         handler.removeCallbacksAndMessages(null);
+
+        victoryOverlay.setVisibility(View.GONE);
+
+        confettiView.stopConfetti();
+
+        winningLineView.clearLine();
+        winningLineView.setVisibility(View.INVISIBLE);
 
         gameManager.resetGame();
 
         for (Button button : buttons) {
+            button.clearAnimation();
             button.setText("");
             button.setEnabled(true);
+            button.setShadowLayer(0, 0, 0, 0);
         }
 
         updateTurn();
+        updateScore();
+    }
+
+    @Override
+    protected void onDestroy() {
+
+        handler.removeCallbacksAndMessages(null);
+
+        if (confettiView != null) {
+            confettiView.stopConfetti();
+        }
+
+        if (winningLineView != null) {
+            winningLineView.clearLine();
+        }
+
+        super.onDestroy();
     }
 }
