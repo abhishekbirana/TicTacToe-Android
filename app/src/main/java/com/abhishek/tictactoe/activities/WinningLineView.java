@@ -5,7 +5,6 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
@@ -13,10 +12,14 @@ import android.view.animation.DecelerateInterpolator;
 public class WinningLineView extends View {
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Path path = new Path();
 
-    private float progress = 0f;
-    private float startX, startY, endX, endY;
+    private float startX;
+    private float startY;
+    private float endX;
+    private float endY;
+    private float progress;
+
+    private ValueAnimator animator;
 
     public WinningLineView(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -24,7 +27,6 @@ public class WinningLineView extends View {
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(7f);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setShadowLayer(12f, 0, 0, 0xFF42D9FF);
 
         setLayerType(View.LAYER_TYPE_SOFTWARE, null);
     }
@@ -33,6 +35,10 @@ public class WinningLineView extends View {
 
         if (combination == null || combination.length != 3) {
             return;
+        }
+
+        if (animator != null) {
+            animator.cancel();
         }
 
         float cellWidth = getWidth() / 3f;
@@ -50,7 +56,9 @@ public class WinningLineView extends View {
         paint.setColor(color);
         paint.setShadowLayer(12f, 0, 0, color);
 
-        ValueAnimator animator = ValueAnimator.ofFloat(0f, 1f);
+        progress = 0f;
+
+        animator = ValueAnimator.ofFloat(0f, 1f);
         animator.setDuration(600);
         animator.setInterpolator(new DecelerateInterpolator());
 
@@ -62,22 +70,37 @@ public class WinningLineView extends View {
         animator.start();
     }
 
+
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
 
+        if (progress <= 0f) {
+            return;
+        }
+
         float currentX = startX + (endX - startX) * progress;
         float currentY = startY + (endY - startY) * progress;
 
-        path.reset();
-        path.moveTo(startX, startY);
-        path.lineTo(currentX, currentY);
-
-        canvas.drawPath(path, paint);
+        canvas.drawLine(startX, startY, currentX, currentY, paint);
     }
 
     public void clearLine() {
+        if (animator != null) {
+            animator.cancel();
+            animator = null;
+        }
+
         progress = 0f;
+
+        startX = 0f;
+        startY = 0f;
+        endX = 0f;
+        endY = 0f;
+
+        paint.clearShadowLayer();
+
         invalidate();
     }
+
 }
