@@ -207,27 +207,304 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Sound"
+                        android:text="Sound Settings"
                         android:textColor="#42D9FF"
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
-                    <Switch
-                        android:id="@+id/switchMusic"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:layout_marginBottom="24dp"
-                        android:text="Music"
-                        android:textColor="#FFFFFF"
-                        android:textSize="16sp"
-                        android:thumbTint="#42D9FF"
-                        android:trackTint="#718096" />
+                        android:layout_marginTop="16dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <FrameLayout
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="#243B58"
+                            android:padding="10dp">
+
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:src="@drawable/ic_settings_custom"
+                                android:tint="#42D9FF" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="12dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Background Music"
+                                android:textColor="#FFFFFF"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Music while playing"
+                                android:textColor="#AAB4C5"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvMusicStatus"
+                            android:layout_width="35dp"
+                            android:layout_height="wrap_content"
+                            android:text="ON"
+                            android:textColor="#55D99A"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:gravity="center" />
+
+                        <FrameLayout
+                            android:id="@+id/musicToggle"
+                            android:layout_width="72dp"
+                            android:layout_height="34dp"
+                            android:layout_marginStart="5dp"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <View
+                                android:id="@+id/musicThumb"
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:layout_gravity="center_vertical|start"
+                                android:layout_marginStart="4dp"
+                                android:background="@drawable/bg_settings_button" />
+                        </FrameLayout>
+
+                    </LinearLayout>
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
+                        android:layout_marginTop="18dp"
+                        android:layout_marginBottom="18dp"
                         android:background="#40516B" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <FrameLayout
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="#3A3024"
+                            android:padding="10dp">
+
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:src="@drawable/ic_settings_custom"
+                                android:tint="#FFB547" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="12dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Sound Effects"
+                                android:textColor="#FFFFFF"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Touch and game sounds"
+                                android:textColor="#AAB4C5"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvSoundStatus"
+                            android:layout_width="35dp"
+                            android:layout_height="wrap_content"
+                            android:text="ON"
+                            android:textColor="#55D99A"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:gravity="center" />
+
+                        <FrameLayout
+                            android:id="@+id/soundToggle"
+                            android:layout_width="72dp"
+                            android:layout_height="34dp"
+                            android:layout_marginStart="5dp"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <View
+                                android:id="@+id/soundThumb"
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:layout_gravity="center_vertical|start"
+                                android:layout_marginStart="4dp"
+                                android:background="@drawable/bg_settings_button" />
+                        </FrameLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layoutInstrumentSelection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Choose Touch Sound"
+                            android:textColor="#FFFFFF"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:text="Select your preferred touch sound"
+                            android:textColor="#AAB4C5"
+                            android:textSize="11sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvDefaultTap"
+                                android:layout_width="0dp"
+                                android:layout_height="58dp"
+                                android:layout_weight="1"
+                                android:layout_marginEnd="5dp"
+                                android:gravity="center"
+                                android:text="✓ Default Tap"
+                                android:textColor="#42D9FF"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                android:background="#174D4B"
+                                android:clickable="true"
+                                android:focusable="true" />
+
+                            <TextView
+                                android:id="@+id/tvPiano"
+                                android:layout_width="0dp"
+                                android:layout_height="58dp"
+                                android:layout_weight="1"
+                                android:layout_marginStart="5dp"
+                                android:gravity="center"
+                                android:text="♫ Piano"
+                                android:textColor="#FFFFFF"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                android:background="#101827"
+                                android:clickable="true"
+                                android:focusable="true" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvFlute"
+                                android:layout_width="0dp"
+                                android:layout_height="58dp"
+                                android:layout_weight="1"
+                                android:layout_marginEnd="5dp"
+                                android:gravity="center"
+                                android:text="♪ Flute"
+                                android:textColor="#FFFFFF"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                android:background="#101827"
+                                android:clickable="true"
+                                android:focusable="true" />
+
+                            <TextView
+                                android:id="@+id/tvGuitar"
+                                android:layout_width="0dp"
+                                android:layout_height="58dp"
+                                android:layout_weight="1"
+                                android:layout_marginStart="5dp"
+                                android:gravity="center"
+                                android:text="♬ Guitar"
+                                android:textColor="#FFFFFF"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                android:background="#101827"
+                                android:clickable="true"
+                                android:focusable="true" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvMarimba"
+                                android:layout_width="0dp"
+                                android:layout_height="52dp"
+                                android:layout_weight="1"
+                                android:layout_marginEnd="5dp"
+                                android:gravity="center"
+                                android:text="♫ Marimba"
+                                android:textColor="#FFFFFF"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                android:background="#101827"
+                                android:clickable="true"
+                                android:focusable="true" />
+
+                            <TextView
+                                android:id="@+id/tvBell"
+                                android:layout_width="0dp"
+                                android:layout_height="52dp"
+                                android:layout_weight="1"
+                                android:layout_marginStart="5dp"
+                                android:gravity="center"
+                                android:text="♩ Soft Bell"
+                                android:textColor="#FFFFFF"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                android:background="#101827"
+                                android:clickable="true"
+                                android:focusable="true" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="22dp"
+                        android:background="#40516B" />
+
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -257,6 +534,8 @@
                         android:layout_marginTop="12dp"
                         android:text="Save Name"
                         android:textAllCaps="false"
+                        android:textStyle="bold"
+                        android:textSize="15sp"
                         android:textColor="#101827"
                         android:backgroundTint="#42D9FF" />
 
@@ -307,6 +586,8 @@
                         android:layout_marginBottom="24dp"
                         android:text="Save Names"
                         android:textAllCaps="false"
+                        android:textStyle="bold"
+                        android:textSize="15sp"
                         android:textColor="#101827"
                         android:backgroundTint="#FFB547" />
 

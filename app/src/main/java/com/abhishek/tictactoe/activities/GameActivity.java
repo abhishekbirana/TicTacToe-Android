@@ -22,16 +22,21 @@ public class GameActivity extends AppCompatActivity {
     private TextView tvTurn;
     private TextView tvScoreX;
     private TextView tvScoreO;
+    private TextView tvDrawCount;
 
     private WinningLineView winningLineView;
     private ConfettiView confettiView;
+    private DrawCountdownView drawCountdownView;
+
     private View victoryOverlay;
+    private View drawOverlay;
 
     private final GameManager gameManager = new GameManager();
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     private int scoreX = 0;
     private int scoreO = 0;
+    private int drawCount = 0;
 
     private boolean singlePlayer;
 
@@ -44,6 +49,9 @@ public class GameActivity extends AppCompatActivity {
         setContentView(R.layout.activity_game);
 
         victoryOverlay = findViewById(R.id.victoryOverlay);
+        drawOverlay = findViewById(R.id.drawOverlay);
+
+        drawCountdownView = findViewById(R.id.drawCountdownView);
 
         singlePlayer = getIntent().getBooleanExtra("singlePlayer", false);
 
@@ -52,6 +60,7 @@ public class GameActivity extends AppCompatActivity {
         tvTurn = findViewById(R.id.tvTurn);
         tvScoreX = findViewById(R.id.tvScoreX);
         tvScoreO = findViewById(R.id.tvScoreO);
+        tvDrawCount = findViewById(R.id.tvDrawCount);
 
         winningLineView = findViewById(R.id.winningLineView);
         confettiView = findViewById(R.id.confettiView);
@@ -135,6 +144,7 @@ public class GameActivity extends AppCompatActivity {
 
         if (singlePlayer) {
             tvTurn.setText(playerOName + "'s Turn (O)");
+            tvTurn.setTextColor(0xFFFFB547);
             computerMove();
         } else {
             updateTurn();
@@ -148,6 +158,7 @@ public class GameActivity extends AppCompatActivity {
         }
 
         tvTurn.setText(playerOName + " is thinking...");
+        tvTurn.setTextColor(0xFFFFB547);
 
         handler.postDelayed(() -> {
 
@@ -186,11 +197,15 @@ public class GameActivity extends AppCompatActivity {
 
                 winnerMessage = playerXName + " Wins!";
 
+                tvTurn.setTextColor(0xFF42D9FF);
+
             } else {
 
                 scoreO++;
 
                 winnerMessage = playerOName + " Wins!";
+
+                tvTurn.setTextColor(0xFFFFB547);
             }
 
             tvTurn.setText(winnerMessage);
@@ -203,11 +218,35 @@ public class GameActivity extends AppCompatActivity {
         }
 
         if (gameManager.isDraw()) {
-            tvTurn.setText("Match Draw!");
+
+            showDrawPopup();
+
             return true;
         }
 
         return false;
+    }
+
+    private void showDrawPopup() {
+
+        drawCount++;
+
+        tvTurn.setText("Match Draw!");
+        tvTurn.setTextColor(0xFFFFFFFF);
+
+        updateScore();
+
+        drawOverlay.setAlpha(0f);
+        drawOverlay.setVisibility(View.VISIBLE);
+
+        drawOverlay.animate()
+                .alpha(1f)
+                .setDuration(250)
+                .start();
+
+        drawCountdownView.startCountdown();
+
+        handler.postDelayed(this::restartGame, 3000);
     }
 
     private int[] getWinningCombination(char player) {
@@ -307,11 +346,13 @@ public class GameActivity extends AppCompatActivity {
         for (int i = 0; i < buttons.length; i++) {
 
             if (board[i] == '\0') {
+
                 buttons[i].setText("");
                 buttons[i].setEnabled(true);
                 buttons[i].setShadowLayer(0, 0, 0, 0);
 
             } else {
+
                 buttons[i].setText(String.valueOf(board[i]));
                 buttons[i].setEnabled(false);
 
@@ -362,11 +403,18 @@ public class GameActivity extends AppCompatActivity {
 
         tvScoreX.setText(playerXName + ": " + scoreX);
         tvScoreO.setText(playerOName + ": " + scoreO);
+        tvDrawCount.setText("Draws: " + drawCount);
     }
 
     private void restartGame() {
 
         handler.removeCallbacksAndMessages(null);
+
+        drawCountdownView.stopCountdown();
+
+        drawOverlay.animate().cancel();
+        drawOverlay.setAlpha(1f);
+        drawOverlay.setVisibility(View.GONE);
 
         victoryOverlay.setVisibility(View.GONE);
 
@@ -378,6 +426,7 @@ public class GameActivity extends AppCompatActivity {
         gameManager.resetGame();
 
         for (Button button : buttons) {
+
             button.clearAnimation();
             button.setText("");
             button.setEnabled(true);
@@ -392,6 +441,10 @@ public class GameActivity extends AppCompatActivity {
     protected void onDestroy() {
 
         handler.removeCallbacksAndMessages(null);
+
+        if (drawCountdownView != null) {
+            drawCountdownView.stopCountdown();
+        }
 
         if (confettiView != null) {
             confettiView.stopConfetti();

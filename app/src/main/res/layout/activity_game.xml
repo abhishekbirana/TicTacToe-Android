@@ -46,9 +46,20 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Player X: 0"
-                android:textSize="17sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 android:textColor="#42D9FF"
+                android:gravity="center"/>
+
+            <TextView
+                android:id="@+id/tvDrawCount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Draws: 0"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
                 android:gravity="center"/>
 
             <TextView
@@ -57,7 +68,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Player O: 0"
-                android:textSize="17sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 android:textColor="#FFB547"
                 android:gravity="center"/>
@@ -183,6 +194,71 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:layout_margin="24dp"/>
+
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/drawOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#CC0B1220"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true"
+        android:elevation="30dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_margin="28dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="28dp"
+            android:background="@drawable/bg_home_title_box">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🤝"
+                android:textSize="45sp"
+                android:layout_marginBottom="12dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="IT'S A DRAW!"
+                android:textColor="#FFFFFF"
+                android:textSize="27sp"
+                android:textStyle="bold"
+                android:gravity="center"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Well Played!"
+                android:textColor="#AAB4C5"
+                android:textSize="17sp"
+                android:gravity="center"/>
+
+            <com.abhishek.tictactoe.activities.DrawCountdownView
+                android:id="@+id/drawCountdownView"
+                android:layout_width="125dp"
+                android:layout_height="125dp"
+                android:layout_marginTop="25dp"
+                android:layout_marginBottom="18dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NEW MATCH STARTING..."
+                android:textColor="#42D9FF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"/>
+
+        </LinearLayout>
 
     </FrameLayout>
 
