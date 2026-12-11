@@ -1,62 +1,171 @@
 
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="25dp"
-    android:background="#101827">
+    android:background="#101827"
+    android:fillViewport="true">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="EDIT PLAYER NAMES"
-        android:textSize="26sp"
-        android:textStyle="bold"
-        android:textColor="#FFFFFF"
-        android:gravity="center"
-        android:layout_marginBottom="30dp"/>
+        android:orientation="vertical"
+        android:padding="25dp">
 
-    <EditText
-        android:id="@+id/etSinglePlayer"
-        android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:hint="Single Player Name"
-        android:singleLine="true"
-        android:textColor="#FFFFFF"
-        android:textColorHint="#AAB8CC"
-        android:backgroundTint="#42D9FF"
-        android:layout_marginBottom="15dp"/>
+        <Button
+            android:id="@+id/btnSettingsBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="← BACK"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#263B70" />
 
-    <EditText
-        android:id="@+id/etSettingsPlayerX"
-        android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:hint="Player X Name"
-        android:singleLine="true"
-        android:textColor="#FFFFFF"
-        android:textColorHint="#AAB8CC"
-        android:backgroundTint="#42D9FF"
-        android:layout_marginBottom="15dp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SETTINGS"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:gravity="center"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="25dp" />
 
-    <EditText
-        android:id="@+id/etSettingsPlayerO"
-        android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:hint="Player O Name"
-        android:singleLine="true"
-        android:textColor="#FFFFFF"
-        android:textColorHint="#AAB8CC"
-        android:backgroundTint="#FFB547"
-        android:layout_marginBottom="30dp"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:background="#202B50">
 
-    <Button
-        android:id="@+id/btnSaveNames"
-        android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:text="SAVE CHANGES"
-        android:textStyle="bold"
-        android:textColor="#FFFFFF"
-        android:backgroundTint="#6558E8"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="♫  MUSIC"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#42D9FF" />
 
-</LinearLayout>
+            <Switch
+                android:id="@+id/switchMusic"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Background Music"
+                android:textColor="#FFFFFF"
+                android:layout_marginTop="12dp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="PLAYER PROFILES"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#42D9FF"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="12dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:background="#202B50">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Single Player"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF" />
+
+            <EditText
+                android:id="@+id/etSinglePlayer"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="Your Name"
+                android:singleLine="true"
+                android:inputType="textPersonName"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#AAB8CC"
+                android:backgroundTint="#42D9FF"
+                android:layout_marginTop="10dp" />
+
+            <Button
+                android:id="@+id/btnSaveSingle"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="SAVE"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#6558E8"
+                android:layout_marginTop="12dp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:background="#202B50"
+            android:layout_marginTop="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Two Player"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF" />
+
+            <EditText
+                android:id="@+id/etPlayer1"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="Player 1 Name (X)"
+                android:singleLine="true"
+                android:inputType="textPersonName"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#AAB8CC"
+                android:backgroundTint="#42D9FF"
+                android:layout_marginTop="10dp" />
+
+            <EditText
+                android:id="@+id/etPlayer2"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="Player 2 Name (O)"
+                android:singleLine="true"
+                android:inputType="textPersonName"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#AAB8CC"
+                android:backgroundTint="#FFB547"
+                android:layout_marginTop="12dp" />
+
+            <Button
+                android:id="@+id/btnSaveTwoPlayer"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="SAVE"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#6558E8"
+                android:layout_marginTop="12dp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Your player names will be saved for future games."
+            android:textSize="13sp"
+            android:textColor="#AAB8CC"
+            android:gravity="center"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="15dp" />
+
+    </LinearLayout>
+
+</ScrollView>

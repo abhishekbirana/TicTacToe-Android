@@ -24,6 +24,9 @@
         <activity
             android:name=".activities.GameActivity"
             android:exported="false" />
+        <activity
+            android:name=".activities.SettingsActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

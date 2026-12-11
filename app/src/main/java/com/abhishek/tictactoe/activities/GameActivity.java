@@ -1,18 +1,15 @@
 
 package com.abhishek.tictactoe.activities;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.view.Gravity;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.widget.Button;
 import android.widget.TextView;
-import android.app.Dialog;
-import android.view.Window;
-import android.view.WindowManager;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -38,13 +35,19 @@ public class GameActivity extends AppCompatActivity {
 
     private boolean singlePlayer;
 
+    private String playerXName;
+    private String playerOName;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_game);
+
         victoryOverlay = findViewById(R.id.victoryOverlay);
 
         singlePlayer = getIntent().getBooleanExtra("singlePlayer", false);
+
+        loadPlayerNames();
 
         tvTurn = findViewById(R.id.tvTurn);
         tvScoreX = findViewById(R.id.tvScoreX);
@@ -78,6 +81,36 @@ public class GameActivity extends AppCompatActivity {
         updateTurn();
     }
 
+    private void loadPlayerNames() {
+
+        SharedPreferences preferences = getSharedPreferences(
+                "TicTacToeSettings",
+                MODE_PRIVATE
+        );
+
+        if (singlePlayer) {
+
+            playerXName = preferences.getString(
+                    "singlePlayerName",
+                    "Player"
+            );
+
+            playerOName = "Computer";
+
+        } else {
+
+            playerXName = preferences.getString(
+                    "player1Name",
+                    "Player 1"
+            );
+
+            playerOName = preferences.getString(
+                    "player2Name",
+                    "Player 2"
+            );
+        }
+    }
+
     private void makeMove(int position) {
 
         if (gameManager.isGameOver()) {
@@ -101,7 +134,7 @@ public class GameActivity extends AppCompatActivity {
         }
 
         if (singlePlayer) {
-            tvTurn.setText("Computer's Turn");
+            tvTurn.setText(playerOName + "'s Turn (O)");
             computerMove();
         } else {
             updateTurn();
@@ -114,7 +147,7 @@ public class GameActivity extends AppCompatActivity {
             return;
         }
 
-        tvTurn.setText("Computer is thinking...");
+        tvTurn.setText(playerOName + " is thinking...");
 
         handler.postDelayed(() -> {
 
@@ -148,29 +181,22 @@ public class GameActivity extends AppCompatActivity {
             String winnerMessage;
 
             if (player == 'X') {
+
                 scoreX++;
 
-                if (singlePlayer) {
-                    tvTurn.setText("You Win!");
-                    winnerMessage = "You Win!";
-                } else {
-                    tvTurn.setText("Player X Wins!");
-                    winnerMessage = "Player X Wins!";
-                }
+                winnerMessage = playerXName + " Wins!";
 
             } else {
+
                 scoreO++;
 
-                if (singlePlayer) {
-                    tvTurn.setText("Computer Wins!");
-                    winnerMessage = "Computer Wins!";
-                } else {
-                    tvTurn.setText("Player O Wins!");
-                    winnerMessage = "Player O Wins!";
-                }
+                winnerMessage = playerOName + " Wins!";
             }
 
+            tvTurn.setText(winnerMessage);
+
             updateScore();
+
             showWinnerCelebration(player, winnerMessage);
 
             return true;
@@ -236,8 +262,6 @@ public class GameActivity extends AppCompatActivity {
         });
     }
 
-
-
     private void showWinnerDialog(String winnerMessage) {
 
         TextView tvWinnerMessage = findViewById(R.id.tvWinnerMessage);
@@ -261,7 +285,6 @@ public class GameActivity extends AppCompatActivity {
         btnVictoryHome.setOnClickListener(v -> finish());
     }
 
-
     private void animateStar(TextView star, long delay) {
 
         star.setScaleX(0.2f);
@@ -276,7 +299,6 @@ public class GameActivity extends AppCompatActivity {
                 .setDuration(400)
                 .start();
     }
-
 
     private void updateBoard() {
 
@@ -322,31 +344,28 @@ public class GameActivity extends AppCompatActivity {
 
     private void updateTurn() {
 
-        if (singlePlayer) {
-            tvTurn.setText("Your Turn (X)");
+        char currentPlayer = gameManager.getCurrentPlayer();
+
+        if (currentPlayer == 'X') {
+
+            tvTurn.setText(playerXName + "'s Turn (X)");
+            tvTurn.setTextColor(0xFF42D9FF);
 
         } else {
-            tvTurn.setText(
-                    "Player " + gameManager.getCurrentPlayer() + "'s Turn"
-            );
+
+            tvTurn.setText(playerOName + "'s Turn (O)");
+            tvTurn.setTextColor(0xFFFFB547);
         }
     }
 
     private void updateScore() {
 
-        if (singlePlayer) {
-
-            tvScoreX.setText("You: " + scoreX);
-            tvScoreO.setText("Computer: " + scoreO);
-
-        } else {
-
-            tvScoreX.setText("Player X: " + scoreX);
-            tvScoreO.setText("Player O: " + scoreO);
-        }
+        tvScoreX.setText(playerXName + ": " + scoreX);
+        tvScoreO.setText(playerOName + ": " + scoreO);
     }
 
     private void restartGame() {
+
         handler.removeCallbacksAndMessages(null);
 
         victoryOverlay.setVisibility(View.GONE);
